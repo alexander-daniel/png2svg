@@ -40,8 +40,8 @@ getPixels(image, function(err, pixels) {
             var b = pixels.data[c+2];
             var a = pixels.data[c+3];
 
-            // If colour data is found, draw a rect.
-            if (r !== 0 && g !== 0 && b !== 0) {
+            // Only fully transparent pixels should be skipped.
+            if (a !== 0) {
                 var rgbStr = 'rgb('+r+','+g+','+b+')';
                 var hexObj = rgb2hex(rgbStr);
                 var rectStr = '<rect fill="'+ hexObj.hex +'" height="1px" width="1px" x="' + j + '" y="'+ i +'" />\n';
